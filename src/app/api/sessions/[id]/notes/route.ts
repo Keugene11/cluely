@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { sql, type MeetingNotes } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 import { NOTES_SYSTEM } from "@/lib/prompts";
-import { completeJson } from "@/lib/openrouter";
+import { completeJson } from "@/lib/llm";
 import { parseModelJson } from "@/lib/parse";
 
 type Ctx = { params: Promise<{ id: string }> };

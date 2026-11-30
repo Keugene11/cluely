@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getUser } from "@/lib/auth";
 import { GUIDE_SYSTEM } from "@/lib/prompts";
-import { completeJson } from "@/lib/openrouter";
+import { completeJson } from "@/lib/llm";
 import {
   clampPoint,
   normalizeActions,
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
 
   let text: string;
   try {
-    // Reasoning stays off here (see lib/openrouter.ts), deliberately. A step is
+    // Reasoning stays off here (see lib/llm.ts), deliberately. A step is
     // perception — read the screenshot, name the control, say whether the last
     // action landed — and it sits between one click and the next, where latency
     // is the whole experience.

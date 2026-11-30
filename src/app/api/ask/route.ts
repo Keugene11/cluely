@@ -2,7 +2,7 @@ import { sql } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 import { ROUTER_SYSTEM, ASK_TOOLS } from "@/lib/prompts";
 import { clampPoint, isSafeLaunchTarget, normalizeActions, parseImageDataUrl } from "@/lib/parse";
-import { streamChat } from "@/lib/openrouter";
+import { streamChat } from "@/lib/llm";
 import { clientIp, sweepDemoAsks, takeDemoQuota, DEMO_MAX_IMAGE, DEMO_MAX_QUESTION } from "@/lib/demo";
 
 export const maxDuration = 60;

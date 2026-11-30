@@ -1,6 +1,6 @@
 /**
  * Otto's system prompts and the dispatcher's tool definitions. The models that
- * run them, and the OpenRouter client, live in lib/openrouter.ts.
+ * run them, and the Claude client, live in lib/llm.ts.
  */
 
 export const GUIDE_SYSTEM = `You are a friendly on-screen tutor who walks the user through a task in the app open on their screen — video editing, design, spreadsheets, whatever — one step at a time, like a patient expert sitting next to them. You are given a screenshot of their current screen.
