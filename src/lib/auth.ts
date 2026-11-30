@@ -4,6 +4,11 @@ import bcrypt from "bcryptjs";
 import { sql, type User } from "./db";
 
 const COOKIE = "cluely_session";
+// In production a missing AUTH_SECRET must fail loudly: falling back to a known string would let
+// anyone forge a session for any user.
+if (!process.env.AUTH_SECRET && process.env.VERCEL_ENV === "production") {
+  throw new Error("AUTH_SECRET is not set");
+}
 const secret = new TextEncoder().encode(
   process.env.AUTH_SECRET ?? "dev-only-insecure-secret-change-me",
 );
